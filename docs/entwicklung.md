@@ -74,3 +74,19 @@ betreffenden Tabellen in `docs/benutzung.md` und `docs/ausgabe.md` sowie die
 Optionsliste in `README.md` dazu. Das JSON-Schema ist an `build_payload` in
 `report.py` und `FileResult.to_dict` in `models.py` gebunden; Änderungen daran
 sind nur abwärtskompatibel sinnvoll.
+
+## Veröffentlichung
+
+Doku und Paket laufen getrennt:
+
+| Ziel | Auslöser | Konfiguration |
+| --- | --- | --- |
+| Doku auf Vercel | Push auf `main` (Vercel-Git-Integration) | `vercel.json`, Projekt `zopyx-einvoice` |
+| Doku-Kopie auf GitHub Pages | Push auf `main` via `.github/workflows/docs.yml` | `mkdocs gh-deploy` nach `gh-pages` |
+| TestPyPI | Tag `v*` | `.github/workflows/release.yml` |
+| PyPI | GitHub-Release als veröffentlicht (nicht Pre-Release) | `.github/workflows/publish-pypi.yml` |
+
+Der Vercel-Build nutzt eine lokale venv, weil die Python-Installation der
+Build-Umgebung PEP-668-geschützt ist. Der Zweig `gh-pages` ist in Vercel per
+Ignore-Step von Builds ausgenommen, damit die Pages-Kopie keine roten Builds
+erzeugt.
