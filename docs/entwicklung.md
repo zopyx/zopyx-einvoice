@@ -9,7 +9,7 @@ uv sync
 ```
 
 `uv sync` legt die virtuelle Umgebung an und installiert die
-Entwicklungsabhängigkeiten (`pytest`, `pytest-asyncio`, `ruff`).
+Entwicklungsabhängigkeiten (`pytest`, `pytest-cov`, `ruff`).
 
 ## Tests
 
