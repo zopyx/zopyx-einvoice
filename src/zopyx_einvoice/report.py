@@ -65,7 +65,14 @@ def _note(result: FileResult) -> Text:
     return Text("—", style="dim")
 
 
-def results_table(results: list[FileResult], *, base: Path | None = None) -> Table:
+def results_table(
+    results: list[FileResult], *, base: Path | None = None, width: int = 100
+) -> Table:
+    """Ergebnistabelle; bei schmalem Terminal entfallen weniger wichtige Spalten."""
+    show_profile = width >= 96
+    show_date = width >= 76
+    show_amount = width >= 68
+
     table = Table(
         box=box.SIMPLE_HEAD,
         expand=True,
@@ -74,24 +81,31 @@ def results_table(results: list[FileResult], *, base: Path | None = None) -> Tab
         show_edge=False,
     )
     table.add_column("", width=2, no_wrap=True)
-    table.add_column("Datei", ratio=3, overflow="ellipsis", no_wrap=True)
-    table.add_column("Profil", ratio=1, overflow="ellipsis", no_wrap=True)
-    table.add_column("Rechnung", ratio=1, overflow="ellipsis", no_wrap=True)
-    table.add_column("Datum", width=10, no_wrap=True)
-    table.add_column("Betrag", justify="right", no_wrap=True)
-    table.add_column("Bemerkung", ratio=2, overflow="ellipsis", no_wrap=True)
+    table.add_column("Datei", ratio=1, overflow="ellipsis", no_wrap=True)
+    if show_profile:
+        table.add_column("Profil", ratio=1, overflow="ellipsis", no_wrap=True)
+    table.add_column("Rechnung", min_width=8, ratio=1, overflow="ellipsis", no_wrap=True)
+    if show_date:
+        table.add_column("Datum", width=10, no_wrap=True)
+    if show_amount:
+        table.add_column("Betrag", justify="right", no_wrap=True)
+    table.add_column("Bemerkung", min_width=10, ratio=1, overflow="ellipsis", no_wrap=True)
 
     for result in results:
         facts = result.facts
-        table.add_row(
+        row: list[RenderableType] = [
             Text(result.status.glyph, style=_STATUS_STYLE[result.status]),
             Text(format_path(result.path, base), style="" if result.status.is_finding else "dim"),
-            Text(facts.profile or "—", style=""),
-            Text(facts.number or "—"),
-            Text(facts.date or "—", style="dim"),
-            Text(fmt_amount(facts.grand_total, facts.currency) or "—"),
-            _note(result),
-        )
+        ]
+        if show_profile:
+            row.append(Text(facts.profile or "—", style=""))
+        row.append(Text(facts.number or "—"))
+        if show_date:
+            row.append(Text(facts.date or "—", style="dim"))
+        if show_amount:
+            row.append(Text(fmt_amount(facts.grand_total, facts.currency) or "—"))
+        row.append(_note(result))
+        table.add_row(*row)
     return table
 
 
@@ -239,7 +253,7 @@ def render_rich(
     console.print()
 
     if not quiet:
-        console.print(results_table(results, base=base))
+        console.print(results_table(results, base=base, width=console.width))
 
     problems = [r for r in results if r.status.is_finding or r.warnings]
     if quiet:

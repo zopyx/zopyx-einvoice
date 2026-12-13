@@ -1,6 +1,6 @@
 site_name: zopyx-einvoice
 site_description: Prüfung von PDF- und XML-Rechnungen auf ZUGFeRD-, Factur-X- und XRechnung-Konformität (EN 16931)
-site_url: https://zopyx.github.io/zopyx-einvoice/
+site_url: https://zopyx-einvoice.vercel.app/
 repo_url: https://github.com/zopyx/zopyx-einvoice
 repo_name: zopyx/zopyx-einvoice
 edit_uri: edit/main/docs/
@@ -9,13 +9,22 @@ copyright: MIT-Lizenz · Andreas Jung / ZOPYX
 theme:
   name: material
   language: de
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
   features:
+    - navigation.instant
+    - navigation.instant.progress
+    - navigation.tracking
     - navigation.sections
     - navigation.top
     - navigation.footer
+    - navigation.indexes
     - content.code.copy
+    - content.code.select
+    - content.tooltips
     - search.suggest
     - search.highlight
+    - search.share
     - toc.follow
   palette:
     - media: "(prefers-color-scheme: light)"
@@ -50,11 +59,15 @@ markdown_extensions:
   - admonition
   - attr_list
   - def_list
+  - md_in_html
   - tables
   - toc:
       permalink: true
       toc_depth: 3
   - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
   - pymdownx.highlight:
       anchor_linenums: true
   - pymdownx.inlinehilite
@@ -70,6 +83,9 @@ extra:
     - icon: fontawesome/brands/github
       link: https://github.com/zopyx/zopyx-einvoice
       name: Quellcode auf GitHub
+    - icon: fontawesome/brands/python
+      link: https://pypi.org/project/zopyx-einvoice/
+      name: Paket auf PyPI
 
 extra_css:
   - stylesheets/extra.css

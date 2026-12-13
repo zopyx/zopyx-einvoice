@@ -1,60 +1,93 @@
 # zopyx-einvoice
 
-`zopyx-einvoice` prüft PDF- und XML-Rechnungen auf Konformität mit
-**ZUGFeRD**, **Factur-X** und **XRechnung** nach **EN 16931** und gibt das
-Ergebnis als lesbaren Report, als Klartext oder als JSON aus.
+<div class="hero" markdown>
 
-Die eigentliche Validierung übernimmt der Go-Validator
-[`speedata/einvoice`](https://github.com/speedata/einvoice) mit den
-EN-16931-Kernregeln, den PEPPOL-BIS-3.0-Regeln sowie den BR-HYBRID-Regeln für
-die Einbettung in PDF. `zopyx-einvoice` übernimmt Dateiauswahl,
-Parallelisierung, die Beschaffung der Binary und die Aufbereitung der
-Ergebnisse.
+**Rechnungen prüfen, bevor die Buchhaltung es merkt.**
+`zopyx-einvoice` validiert PDF- und XML-Rechnungen gegen ZUGFeRD, Factur-X und
+XRechnung (EN 16931) und zeigt in einem Durchlauf, welche Datei konform ist –
+und welche Regel warum verletzt wird.
+
+[Installieren](installation.md){ .md-button .md-button--primary }
+[Benutzung](benutzung.md){ .md-button }
+[GitHub](https://github.com/zopyx/zopyx-einvoice){ .md-button }
+
+</div>
+
+```console
+$ zopyx-einvoice .   # oder: uvx zopyx-einvoice ~/Documents/Rechnungen/2026/04
+╭───────────────────────── ZUGFeRD / Factur-X Prüfung ─────────────────────────╮
+│ 3 Datei(en) geprüft · einvoice v0.1.1 · 0.1 s                                │
+│                                                                              │
+│ ✓ 1 gültig   ✗ 1 ungültig   – 1 keine E-Rechnung                             │
+╰─────────────────────────────────────────────────────── zopyx-einvoice 0.1.0 ─╯
+
+1 Rechnung(en) mit Befunden, 1 ohne eingebettete E-Rechnung.
+```
 
 ![Ablauf der Prüfung](assets/ablauf.svg)
 
-## Funktionsumfang
+## Was es kann
 
-- **PDF und XML**: hybride ZUGFeRD-/Factur-X-PDFs werden einschließlich der
-  XMP-Metadaten und des eingebetteten XML geprüft.
-- **Verzeichnisse**: mit `-r` rekursiv, mehrere Pfade gemischt, doppelte
-  Treffer werden über den aufgelösten Pfad entfernt.
-- **Parallel**: mehrere Dateien gleichzeitig, mit Fortschrittsbalken.
-- **Drei Ausgabeformate**: `rich` (Default), `text` für CI-Logs und `json`
-  inklusive `--json-out`.
-- **Kopfdaten im Report**: Rechnungsnummer, Datum, Verkäufer, Käufer, Profil,
-  Summe und Positionszahl, dazu Regelverstöße mit Regel-ID und Beschreibung.
-- **einvoice bei Bedarf**: `--install-einvoice` baut die Binary mit
-  `go install`, ohne Go wird das vorgebaute Release-Binary geladen.
-- **iCloud-tauglich**: dataless Dateien werden über `brctl download`
-  materialisiert und der Aufruf wird wiederholt.
-- **Exit-Codes** 0/1/2/3 für Skripte und CI.
+<div class="grid cards" markdown>
 
-## Schnellstart
+-   :material-file-document-check-outline:{ .lg .middle } **PDF und XML**
 
-```bash
-uvx zopyx-einvoice Rechnung.pdf
-```
+    ---
 
-```text
-╭───────────── ZUGFeRD / Factur-X Prüfung ─────────────╮
-│ 14 Datei(en) geprüft · einvoice v0.1.1 · 2.4 s       │
-│                                                       │
-│ ✓ 11 gültig   ✗ 2 ungültig   – 1 keine E-Rechnung     │
-╰──────────────────────────  zopyx-einvoice 0.1.0 ─────╯
-```
+    Hybride ZUGFeRD-/Factur-X-PDFs werden inklusive XMP-Metadaten und
+    eingebettetem XML geprüft – nicht nur das sichtbare PDF.
 
-Voraussetzung ist eine erreichbare `einvoice`-Binary. Wie sie gefunden oder
-beschafft wird, steht unter [Installation](installation.md). Alle Optionen und
-Beispiele stehen unter [Benutzung](benutzung.md), die Formate und das
-JSON-Schema unter [Ausgabeformate](ausgabe.md).
+-   :material-format-list-checks:{ .lg .middle } **Regelverstöße mit ID**
+
+    ---
+
+    Jeder Befund kommt mit Regel-ID (`BR-DE-24-a`), Meldung und Klartext-
+    Beschreibung, gruppiert je Datei.
+
+-   :material-flash:{ .lg .middle } **Parallel und schnell**
+
+    ---
+
+    Mehrere Dateien gleichzeitig, ganze Verzeichnisse mit `-r`, dedupliziert
+    über den aufgelösten Pfad.
+
+-   :material-export-variant:{ .lg .middle } **Drei Ausgabeformate**
+
+    ---
+
+    Rich-Report für Menschen, Klartext für CI-Logs, JSON (`--json-out`) für
+    die Weiterverarbeitung.
+
+-   :material-download-network:{ .lg .middle } **einvoice bei Bedarf**
+
+    ---
+
+    Fehlt die Validator-Binary, baut `--install-einvoice` sie per
+    `go install` – ohne Go wird das Release-Binary geladen.
+
+-   :material-cloud-check-outline:{ .lg .middle } **Exit-Codes für CI**
+
+    ---
+
+    `0` konform, `1` Befund, `2` Aufruffehler, `3` Validator fehlt – direkt
+    als Gate in Pipelines nutzbar.
+
+</div>
+
+## Wie es arbeitet
+
+`zopyx-einvoice` ruft für jede Datei `einvoice info` und `einvoice validate`
+auf, klassifiziert das Ergebnis und rendert es. Die Validierung selbst
+übernimmt der Go-Validator [speedata/einvoice](https://github.com/speedata/einvoice)
+mit den EN-16931-Kernregeln, PEPPOL BIS 3.0, den deutschen BR-DE-Regeln und
+den BR-HYBRID-Regeln für die PDF-Einbettung.
 
 ## Weiterlesen
 
-- [Installation](installation.md) – Installation des Pakets und der
-  `einvoice`-Binary
+- [Installation](installation.md) – Paket und `einvoice`-Binary einrichten
 - [Benutzung](benutzung.md) – Optionen, Beispiele, Exit-Codes
 - [Ausgabeformate](ausgabe.md) – Rich-Report, Klartext, JSON-Schema
 - [E-Rechnung und Prüfung](einvoice.md) – Hintergrund zu EN 16931, ZUGFeRD,
-  Factur-X, XRechnung und den Prüfregeln
+  Factur-X, XRechnung
 - [Entwicklung](entwicklung.md) – lokales Setup, Tests, Doku-Build
+- [Changelog](changelog.md) – Änderungen je Version

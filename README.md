@@ -82,18 +82,39 @@ zopyx-einvoice Belege/ -r --format json --json-out pruefung.json
 zopyx-einvoice Rechnungen/ -r --format text -q
 ```
 
-Beispielausgabe:
+Beispielausgabe (`zopyx-einvoice .` in einem Verzeichnis mit einer gültigen, einer
+fehlerhaften XRechnung und einem PDF ohne eingebettetes XML):
 
-```
-╭───────────── ZUGFeRD / Factur-X Prüfung ─────────────╮
-│ 14 Datei(en) geprüft · einvoice v0.1.1 · 2.4 s       │
-│                                                       │
-│ ✓ 11 gültig   ✗ 2 ungültig   – 1 keine E-Rechnung     │
-╰──────────────────────────  zopyx-einvoice 0.1.0 ─────╯
+```console
+╭─────────────────────────────────── ZUGFeRD / Factur-X Prüfung ───────────────────────────────────╮
+│ 3 Datei(en) geprüft · einvoice v0.1.1 · 0.1 s                                                    │
+│                                                                                                  │
+│ ✓ 1 gültig   ✗ 1 ungültig   – 1 keine E-Rechnung                                                 │
+╰─────────────────────────────────────────────────────────────────────────── zopyx-einvoice 0.1.0 ─╯
 
-  Datei                     Profil          Rechnung     Datum       Betrag  Bemerkung
- ✓ 2026/04/RE-1001.pdf      ZUGFeRD 2.1     RE-1001      2026-04-03  402,22 EUR  —
- ✗ 2026/04/RE-1002.pdf      XRechnung 3.0   RE-1002      2026-04-05  119,00 EUR  2 Verstoß/Verstöße
+     Datei             Profil            Rechnung          Datum            Betrag   Bemerkung
+────────────────────────────────────────────────────────────────────────────────────────────────────
+✓    RE-1001.xml       XRechnung 3.0     RE-2026-0001      2026-04-05   119,00 EUR   —
+✗    RE-1002.xml       XRechnung 3.0     RE-1002           2026-04-05   119,00 EUR   1 Verstoß
+–    scan.pdf          —                 —                 —                     —   kein eingebett…
+Details
+╭─ ✗ RE-1002.xml ──────────────────────────────────────────────────────────────────────────────────╮
+│ Rechnung    RE-1002                                                                              │
+│ Datum       2026-04-05                                                                           │
+│ Verkäufer   Beispiel Software GmbH                                                               │
+│ Käufer      Musterkunde AG                                                                       │
+│ Profil      XRechnung 3.0                                                                        │
+│ Typ         Standard Invoice                                                                     │
+│ Summe       119,00 EUR                                                                           │
+│ Positionen  1                                                                                    │
+│                                                                                                  │
+│ 1 Regelverstoß/Verstöße                                                                          │
+│ Regel            Befund                                                                          │
+│ ──────────────────────────────────────────────────────────────────────────────────────────────── │
+│ BR-CO-16         Due payable amount 120 does not match GrandTotal - TotalPrepaid +               │
+│                  RoundingAmount = 119 (with rounding)                                            │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+1 Rechnung(en) mit Befunden, 1 ohne eingebettete E-Rechnung.
 ```
 
 ### Optionen
