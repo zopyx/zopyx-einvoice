@@ -1,11 +1,16 @@
 # zopyx-einvoice
 
 [![CI](https://github.com/zopyx/zopyx-einvoice/actions/workflows/ci.yml/badge.svg)](https://github.com/zopyx/zopyx-einvoice/actions/workflows/ci.yml)
-[![PyPI](https://img.shields.io/pypi/v/zopyx-einvoice.svg)](https://pypi.org/project/zopyx-einvoice/)
+[![Docs](https://img.shields.io/badge/docs-zopyx--einvoice.vercel.app-blue.svg)](https://zopyx-einvoice.vercel.app/)
+[![PyPI](https://img.shields.io/pypi/v/zopyx-einvoice.svg?label=pypi)](https://pypi.org/project/zopyx-einvoice/)
+[![TestPyPI](https://img.shields.io/badge/testpypi-vorabversion-orange.svg)](https://test.pypi.org/project/zopyx-einvoice/)
 [![Python](https://img.shields.io/badge/python-3.13%20%7C%203.14%20%7C%203.15-blue.svg)](https://pypi.org/project/zopyx-einvoice/)
 [![coverage](https://img.shields.io/badge/coverage-%E2%89%A590%25-brightgreen.svg)](#tests-und-testabdeckung)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Docs](https://img.shields.io/badge/docs-zopyx.github.io-blue.svg)](https://zopyx.github.io/zopyx-einvoice/)
+
+**Dokumentation:** <https://zopyx-einvoice.vercel.app/>
+**Paket:** [PyPI](https://pypi.org/project/zopyx-einvoice/) (folgt) ·
+[TestPyPI](https://test.pypi.org/project/zopyx-einvoice/) (Vorabversionen)
 
 <img src="docs/assets/ablauf.svg" alt="Ablauf: Rechnungen werden parallel von einvoice info und einvoice validate geprüft, klassifiziert und als Rich-Report, Text oder JSON ausgegeben" width="100%">
 
@@ -82,40 +87,10 @@ zopyx-einvoice Belege/ -r --format json --json-out pruefung.json
 zopyx-einvoice Rechnungen/ -r --format text -q
 ```
 
-Beispielausgabe (`zopyx-einvoice .` in einem Verzeichnis mit einer gültigen, einer
-fehlerhaften XRechnung und einem PDF ohne eingebettetes XML):
+Beispielausgabe – eine gültige XRechnung, eine mit Regelverstoß (`BR-CO-16`)
+und ein PDF ohne eingebettetes XML:
 
-```console
-╭─────────────────────────────────── ZUGFeRD / Factur-X Prüfung ───────────────────────────────────╮
-│ 3 Datei(en) geprüft · einvoice v0.1.1 · 0.1 s                                                    │
-│                                                                                                  │
-│ ✓ 1 gültig   ✗ 1 ungültig   – 1 keine E-Rechnung                                                 │
-╰─────────────────────────────────────────────────────────────────────────── zopyx-einvoice 0.1.0 ─╯
-
-     Datei             Profil            Rechnung          Datum            Betrag   Bemerkung
-────────────────────────────────────────────────────────────────────────────────────────────────────
-✓    RE-1001.xml       XRechnung 3.0     RE-2026-0001      2026-04-05   119,00 EUR   —
-✗    RE-1002.xml       XRechnung 3.0     RE-1002           2026-04-05   119,00 EUR   1 Verstoß
-–    scan.pdf          —                 —                 —                     —   kein eingebett…
-Details
-╭─ ✗ RE-1002.xml ──────────────────────────────────────────────────────────────────────────────────╮
-│ Rechnung    RE-1002                                                                              │
-│ Datum       2026-04-05                                                                           │
-│ Verkäufer   Beispiel Software GmbH                                                               │
-│ Käufer      Musterkunde AG                                                                       │
-│ Profil      XRechnung 3.0                                                                        │
-│ Typ         Standard Invoice                                                                     │
-│ Summe       119,00 EUR                                                                           │
-│ Positionen  1                                                                                    │
-│                                                                                                  │
-│ 1 Regelverstoß/Verstöße                                                                          │
-│ Regel            Befund                                                                          │
-│ ──────────────────────────────────────────────────────────────────────────────────────────────── │
-│ BR-CO-16         Due payable amount 120 does not match GrandTotal - TotalPrepaid +               │
-│                  RoundingAmount = 119 (with rounding)                                            │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-1 Rechnung(en) mit Befunden, 1 ohne eingebettete E-Rechnung.
-```
+<img src="docs/assets/report.png" alt="Beispielausgabe von zopyx-einvoice: 3 Dateien geprüft, 1 gültig, 1 ungültig, 1 ohne E-Rechnung, Detailpanel mit BR-CO-16" width="100%">
 
 ### Optionen
 
@@ -169,7 +144,8 @@ eingebettete E-Rechnung) oder `error` (Datei nicht lesbar/parsebar).
 
 ## Dokumentation
 
-Ausführliche Doku: <https://zopyx.github.io/zopyx-einvoice/>
+Ausführliche Doku: <https://zopyx-einvoice.vercel.app/> (Fallback-Kopie:
+<https://zopyx.github.io/zopyx-einvoice/>)
 
 ## Entwicklung
 

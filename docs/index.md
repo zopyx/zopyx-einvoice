@@ -13,16 +13,7 @@ und welche Regel warum verletzt wird.
 
 </div>
 
-```console
-$ zopyx-einvoice .   # oder: uvx zopyx-einvoice ~/Documents/Rechnungen/2026/04
-╭───────────────────────── ZUGFeRD / Factur-X Prüfung ─────────────────────────╮
-│ 3 Datei(en) geprüft · einvoice v0.1.1 · 0.1 s                                │
-│                                                                              │
-│ ✓ 1 gültig   ✗ 1 ungültig   – 1 keine E-Rechnung                             │
-╰─────────────────────────────────────────────────────── zopyx-einvoice 0.1.0 ─╯
-
-1 Rechnung(en) mit Befunden, 1 ohne eingebettete E-Rechnung.
-```
+![Beispielausgabe: 3 Dateien geprüft, 1 gültig, 1 ungültig, 1 ohne E-Rechnung](assets/report.png)
 
 ![Ablauf der Prüfung](assets/ablauf.svg)
 

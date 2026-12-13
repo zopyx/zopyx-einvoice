@@ -11,6 +11,10 @@ theme:
   language: de
   logo: assets/logo.svg
   favicon: assets/logo.svg
+  font:
+    text: Inter
+    # JetBrains Mono enthält die Box-Drawing-Zeichen, die die CLI-Ausgabe nutzt
+    code: JetBrains Mono
   features:
     - navigation.instant
     - navigation.instant.progress
