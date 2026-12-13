@@ -514,8 +514,14 @@
   bzw. <code>$XDG_CACHE_HOME</code>.</li>
 <li>Wiederholtes Einlesen dataless iCloud-Dateien via <code>brctl download</code>.</li>
 <li>Exit-Codes 0/1/2/3 für Skript- und CI-Nutzung.</li>
-<li>CI/CD: GitHub Actions für Tests (3.13–3.15), Lint, Build, Doku-Deploy und
-  PyPI-Release.</li>
+<li>Testsuite mit 173 Tests und 99 % Zeilenabdeckung (<code>pytest-cov</code>, Gate bei 90 %),
+  inklusive Integrationstests gegen eine echte <code>einvoice</code>-Binary.</li>
+<li>Dokumentation unter <a href="https://zopyx-einvoice.vercel.app/">https://zopyx-einvoice.vercel.app/</a> (MkDocs Material,
+  deutsch) mit Ablaufgrafik und Beispielausgabe, zusätzlich als GitHub-Pages-Kopie.</li>
+<li>CI/CD: GitHub Actions für Tests (3.13–3.15), Lint, Coverage, Build,
+  TestPyPI bei Tag, PyPI beim Veröffentlichen des GitHub-Releases, Doku-Deploy.</li>
+<li>Projektdateien: <code>CONTRIBUTING.md</code>, <code>SECURITY.md</code>, <code>CODE_OF_CONDUCT.md</code>,
+  Issue-Formulare, Dependabot, <code>Makefile</code>, <code>py.typed</code>.</li>
 </ul>
 
 

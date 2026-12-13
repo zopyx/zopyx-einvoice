@@ -376,6 +376,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#vorabversion-von-testpypi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vorabversion von TestPyPI
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#einvoice-binary-bereitstellen" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -628,6 +639,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#vorabversion-von-testpypi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vorabversion von TestPyPI
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#einvoice-binary-bereitstellen" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -723,16 +745,24 @@ ausschließlich in der externen Go-Binary statt.</p>
 </code></pre></div>
 <p>Neben <code>zopyx-einvoice</code> wird das Alias <code>zugferd-check</code> installiert; beide
 Kommandos rufen dieselbe Funktion auf und akzeptieren dieselben Optionen.</p>
+<h2 id="vorabversion-von-testpypi">Vorabversion von TestPyPI<a class="headerlink" href="#vorabversion-von-testpypi" title="Permanent link">&para;</a></h2>
+<p>Die aktuelle Vorabversion (<code>0.1.0</code>) liegt auf TestPyPI:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>uvx<span class="w"> </span>--index-url<span class="w"> </span>https://test.pypi.org/simple/<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span>--extra-index-url<span class="w"> </span>https://pypi.org/simple/<span class="w"> </span>zopyx-einvoice<span class="w"> </span>--version
+</code></pre></div>
+<p>Die reguläre Veröffentlichung auf PyPI folgt; der Stand ist im
+<a href="../changelog/">Changelog</a> und in den
+<a href="https://github.com/zopyx/zopyx-einvoice/releases">Releases</a> dokumentiert.</p>
 <h2 id="einvoice-binary-bereitstellen">einvoice-Binary bereitstellen<a class="headerlink" href="#einvoice-binary-bereitstellen" title="Permanent link">&para;</a></h2>
 <p>Es gibt drei Wege:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># Variante 1: selbst bauen (Go erforderlich)</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>go<span class="w"> </span>install<span class="w"> </span>github.com/speedata/einvoice/cmd/einvoice@latest
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1"># Variante 2: zopyx-einvoice beschafft sie bei Bedarf</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>zopyx-einvoice<span class="w"> </span>--install-einvoice<span class="w"> </span>Rechnung.pdf
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="c1"># Variante 3: explizit auf eine Binary zeigen</span>
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="nv">ZOPYX_EINVOICE</span><span class="o">=</span>/pfad/zu/einvoice<span class="w"> </span>zopyx-einvoice<span class="w"> </span>Rechnung.pdf
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Variante 1: selbst bauen (Go erforderlich)</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>go<span class="w"> </span>install<span class="w"> </span>github.com/speedata/einvoice/cmd/einvoice@latest
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="c1"># Variante 2: zopyx-einvoice beschafft sie bei Bedarf</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>zopyx-einvoice<span class="w"> </span>--install-einvoice<span class="w"> </span>Rechnung.pdf
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="c1"># Variante 3: explizit auf eine Binary zeigen</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="nv">ZOPYX_EINVOICE</span><span class="o">=</span>/pfad/zu/einvoice<span class="w"> </span>zopyx-einvoice<span class="w"> </span>Rechnung.pdf
 </code></pre></div>
 <h3 id="suchreihenfolge">Suchreihenfolge<a class="headerlink" href="#suchreihenfolge" title="Permanent link">&para;</a></h3>
 <p>Ohne <code>--install-einvoice</code> sucht <code>zopyx-einvoice</code> die Binary in dieser
@@ -790,12 +820,12 @@ installiert ist. In Skripten und CI unterbleibt die Rückfrage.</p>
 </tbody>
 </table>
 <h2 id="installation-prufen">Installation prüfen<a class="headerlink" href="#installation-prufen" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>zopyx-einvoice<span class="w"> </span>--version
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>zopyx-einvoice<span class="w"> </span>--help
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>zopyx-einvoice<span class="w"> </span>--version
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>zopyx-einvoice<span class="w"> </span>--help
 </code></pre></div>
 <p>Beide Aufrufe benötigen keine <code>einvoice</code>-Binary. Ein erster echter Lauf zeigt,
 ob die Binary gefunden wird:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>zopyx-einvoice<span class="w"> </span>Rechnung.pdf
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>zopyx-einvoice<span class="w"> </span>Rechnung.pdf
 </code></pre></div>
 <p>Meldet der Lauf <code>einvoice nicht verfügbar</code>, fehlt die Binary oder der
 angegebene Pfad ist nicht ausführbar.</p>
