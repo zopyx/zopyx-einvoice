@@ -527,6 +527,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#veroffentlichung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Veröffentlichung
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -654,6 +665,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#veroffentlichung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Veröffentlichung
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -727,6 +749,43 @@ betreffenden Tabellen in <code>docs/benutzung.md</code> und <code>docs/ausgabe.m
 Optionsliste in <code>README.md</code> dazu. Das JSON-Schema ist an <code>build_payload</code> in
 <code>report.py</code> und <code>FileResult.to_dict</code> in <code>models.py</code> gebunden; Änderungen daran
 sind nur abwärtskompatibel sinnvoll.</p>
+<h2 id="veroffentlichung">Veröffentlichung<a class="headerlink" href="#veroffentlichung" title="Permanent link">&para;</a></h2>
+<p>Doku und Paket laufen getrennt:</p>
+<table>
+<thead>
+<tr>
+<th>Ziel</th>
+<th>Auslöser</th>
+<th>Konfiguration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Doku auf Vercel</td>
+<td>Push auf <code>main</code> (Vercel-Git-Integration)</td>
+<td><code>vercel.json</code>, Projekt <code>zopyx-einvoice</code></td>
+</tr>
+<tr>
+<td>Doku-Kopie auf GitHub Pages</td>
+<td>Push auf <code>main</code> via <code>.github/workflows/docs.yml</code></td>
+<td><code>mkdocs gh-deploy</code> nach <code>gh-pages</code></td>
+</tr>
+<tr>
+<td>TestPyPI</td>
+<td>Tag <code>v*</code></td>
+<td><code>.github/workflows/release.yml</code></td>
+</tr>
+<tr>
+<td>PyPI</td>
+<td>GitHub-Release als veröffentlicht (nicht Pre-Release)</td>
+<td><code>.github/workflows/publish-pypi.yml</code></td>
+</tr>
+</tbody>
+</table>
+<p>Der Vercel-Build nutzt eine lokale venv, weil die Python-Installation der
+Build-Umgebung PEP-668-geschützt ist. Der Zweig <code>gh-pages</code> ist in Vercel per
+Ignore-Step von Builds ausgenommen, damit die Pages-Kopie keine roten Builds
+erzeugt.</p>
 
 
 
