@@ -62,8 +62,16 @@ def arrow(x1: float, y1: float, x2: float, y2: float, *, color: str = LINE) -> s
     )
 
 
-def label(x: float, y: float, text: str, *, size: float = 11, anchor: str = "middle",
-          color: str = MUTED, weight: str = "400") -> str:
+def label(
+    x: float,
+    y: float,
+    text: str,
+    *,
+    size: float = 11,
+    anchor: str = "middle",
+    color: str = MUTED,
+    weight: str = "400",
+) -> str:
     return (
         f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-size="{size}" '
         f'fill="{color}" font-weight="{weight}">{text}</text>'
@@ -109,15 +117,37 @@ def build() -> str:
     # Spalte 1: Eingaben
     cx = 200
     parts.append(label(cx, 122, "Eingabe", size=11, weight="700", color=INK))
-    parts.append(box(cx - 130, 136, 260, 66, "Rechnung.pdf", "ZUGFeRD / Factur-X\neingebettetes XML"))
+    parts.append(
+        box(cx - 130, 136, 260, 66, "Rechnung.pdf", "ZUGFeRD / Factur-X\neingebettetes XML")
+    )
     parts.append(box(cx - 130, 216, 260, 58, "scan.pdf", "PDF ohne XML"))
     parts.append(box(cx - 130, 288, 260, 58, "rechnung.xml", "XRechnung / UBL / CII"))
 
     # Spalte 2: Engine
     ex = 560
     parts.append(label(ex, 122, "einvoice (Go-Validator)", size=11, weight="700", color=INK))
-    parts.append(box(ex - 145, 136, 290, 66, "einvoice info", "--format json\nKopfdaten, Profil, Summen", kind="engine"))
-    parts.append(box(ex - 145, 216, 290, 66, "einvoice validate", "--format json\nRegeln: EN 16931, PEPPOL, BR-DE, BR-HYBRID", kind="engine"))
+    parts.append(
+        box(
+            ex - 145,
+            136,
+            290,
+            66,
+            "einvoice info",
+            "--format json\nKopfdaten, Profil, Summen",
+            kind="engine",
+        )
+    )
+    parts.append(
+        box(
+            ex - 145,
+            216,
+            290,
+            66,
+            "einvoice validate",
+            "--format json\nRegeln: EN 16931, PEPPOL, BR-DE, BR-HYBRID",
+            kind="engine",
+        )
+    )
     parts.append(
         box(
             ex - 145,
@@ -158,10 +188,32 @@ def build() -> str:
     # Ausgabe
     oy = 436
     parts.append(label(60, 414, "Ausgabe", size=11, weight="700", color=INK, anchor="start"))
-    parts.append(box(60, oy, 250, 84, "Rich-Report", "Tabelle + Detailpanels\nmit Regel-ID und Befund", kind="output"))
+    parts.append(
+        box(
+            60,
+            oy,
+            250,
+            84,
+            "Rich-Report",
+            "Tabelle + Detailpanels\nmit Regel-ID und Befund",
+            kind="output",
+        )
+    )
     parts.append(box(332, oy, 250, 84, "Text", "--format text\nfür CI-Logs", kind="output"))
-    parts.append(box(604, oy, 250, 84, "JSON", "--format json\n--json-out datei.json", kind="output"))
-    parts.append(box(876, oy, 250, 84, "Exit-Codes", "0 · 1 Befund · 2 Aufruf\n3 einvoice fehlt", kind="status"))
+    parts.append(
+        box(604, oy, 250, 84, "JSON", "--format json\n--json-out datei.json", kind="output")
+    )
+    parts.append(
+        box(
+            876,
+            oy,
+            250,
+            84,
+            "Exit-Codes",
+            "0 · 1 Befund · 2 Aufruf\n3 einvoice fehlt",
+            kind="status",
+        )
+    )
 
     # Bus: Status -> Ausgabezeile
     bus = oy - 30
@@ -175,16 +227,29 @@ def build() -> str:
     # Legende
     ly = 582
     parts.append(label(60, ly, "Pfad der Datei:", size=11, weight="600", color=INK, anchor="start"))
-    parts.append(label(160, ly, "Eingabe → parallele Prüfung (info + validate) → Klassifizierung → Report", size=11, anchor="start"))
-    for i, (color, text) in enumerate([
-        ("#2563eb", "Eingabe"),
-        ("#059669", "Validierung"),
-        ("#ca8a04", "Klassifizierung"),
-        ("#7c3aed", "Ausgabe"),
-        ("#94a3b8", "extern"),
-    ]):
+    parts.append(
+        label(
+            160,
+            ly,
+            "Eingabe → parallele Prüfung (info + validate) → Klassifizierung → Report",
+            size=11,
+            anchor="start",
+        )
+    )
+    for i, (color, text) in enumerate(
+        [
+            ("#2563eb", "Eingabe"),
+            ("#059669", "Validierung"),
+            ("#ca8a04", "Klassifizierung"),
+            ("#7c3aed", "Ausgabe"),
+            ("#94a3b8", "extern"),
+        ]
+    ):
         x = 60 + i * 150
-        parts.append(f'<rect x="{x}" y="{ly + 22}" width="12" height="12" rx="3" fill="{color}" opacity="0.25" stroke="{color}" stroke-width="1.2"/>')
+        parts.append(
+            f'<rect x="{x}" y="{ly + 22}" width="12" height="12" rx="3" '
+            f'fill="{color}" opacity="0.25" stroke="{color}" stroke-width="1.2"/>'
+        )
         parts.append(label(x + 18, ly + 32, text, size=10.5, anchor="start"))
 
     parts.append(label(W - 48, H - 24, "github.com/zopyx/zopyx-einvoice", size=10.5, anchor="end"))
