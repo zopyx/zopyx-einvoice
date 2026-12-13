@@ -140,7 +140,9 @@ def _obtain_binary(args: argparse.Namespace, console: Console) -> EinvoiceBinary
         question = "einvoice jetzt aus den Quellen bauen (go install)?"
         if not Confirm.ask(question, default=True, console=console):
             raise EinvoiceNotFound(message) from exc
-        with console.status("[cyan]Baue einvoice (go install …)[/]", console=console):
+        # Console.status() erbt den Console-Kontext; ein console=-Argument
+        # kennt die Methode in rich >= 14 nicht mehr.
+        with console.status("[cyan]Baue einvoice (go install …)[/]"):
             return resolve(None, allow_install=True, version=args.einvoice_version, log=log)
 
 

@@ -1,0 +1,119 @@
+name: Fehlerbericht
+description: Ein reproduzierbares Problem mit zopyx-einvoice melden
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke für den Bericht. Bitte fülle die Felder so genau wie möglich aus –
+        ohne Version und Kommando lässt sich ein Befund meist nicht nachstellen.
+
+        **Sicherheitslücken bitte nicht hier melden**, sondern wie in
+        [SECURITY.md](https://github.com/zopyx/zopyx-einvoice/blob/main/SECURITY.md)
+        beschrieben per E-Mail an info@zopyx.com.
+
+  - type: input
+    id: version
+    attributes:
+      label: Version von zopyx-einvoice
+      description: Ausgabe von `zopyx-einvoice --version` bzw. `pip show zopyx-einvoice`.
+      placeholder: "0.1.0"
+    validations:
+      required: true
+
+  - type: input
+    id: einvoice-version
+    attributes:
+      label: einvoice-Version
+      description: Ausgabe von `einvoice version`. Falls keine Binary gefunden wurde, bitte "nicht verfügbar" eintragen.
+      placeholder: "v0.1.1"
+    validations:
+      required: false
+
+  - type: input
+    id: os
+    attributes:
+      label: Betriebssystem
+      description: Name und Version, bei Linux zusätzlich die Distribution.
+      placeholder: "macOS 15.3 / Ubuntu 24.04 / Windows 11"
+    validations:
+      required: true
+
+  - type: input
+    id: python
+    attributes:
+      label: Python-Version
+      description: Ausgabe von `python -VV` aus der Umgebung, in der das Tool läuft.
+      placeholder: "Python 3.13.2"
+    validations:
+      required: false
+
+  - type: textarea
+    id: command
+    attributes:
+      label: Kommando
+      description: Der vollständige Aufruf, mit dem sich das Problem reproduzieren lässt.
+      render: shell
+      placeholder: |
+        zopyx-einvoice rechnungen/ -r --format text -v
+    validations:
+      required: true
+
+  - type: textarea
+    id: output
+    attributes:
+      label: Ausgabe
+      description: |
+        Die tatsächliche Ausgabe (bei Bedarf gekürzt) und der Exit-Code.
+        Bitte keine echten Kundendaten oder vollständigen Rechnungen einfügen.
+      render: shell
+      placeholder: |
+        ... Ausgabe ...
+
+        Exit-Code: 1
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Erwartetes Verhalten
+      description: Was hätte passieren sollen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Schritte zur Reproduktion
+      description: Optional, falls das Kommando allein nicht ausreicht (z. B. Verzeichnisstruktur, iCloud-Dateien, Symlinks).
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: false
+
+  - type: dropdown
+    id: install
+    attributes:
+      label: Installation
+      description: Wie wurde zopyx-einvoice installiert?
+      options:
+        - uvx
+        - uv tool install
+        - pipx
+        - pip in einer virtuellen Umgebung
+        - aus dem Quellbaum (uv sync)
+        - anders (bitte im Feld "Zusätzlicher Kontext" angeben)
+    validations:
+      required: false
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Zusätzlicher Kontext
+      description: Alles, was sonst noch hilft – z. B. Profil der betroffenen Rechnung (ZUGFeRD/Factur-X/XRechnung), Pfadbesonderheiten, `ZOPYX_EINVOICE`.
+    validations:
+      required: false

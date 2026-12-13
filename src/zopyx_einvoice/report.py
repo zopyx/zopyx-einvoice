@@ -81,7 +81,7 @@ def results_table(
         show_edge=False,
     )
     table.add_column("", width=2, no_wrap=True)
-    table.add_column("Datei", ratio=1, overflow="ellipsis", no_wrap=True)
+    table.add_column("Datei", ratio=2, overflow="ellipsis", no_wrap=True)
     if show_profile:
         table.add_column("Profil", ratio=1, overflow="ellipsis", no_wrap=True)
     table.add_column("Rechnung", min_width=8, ratio=1, overflow="ellipsis", no_wrap=True)
@@ -89,7 +89,7 @@ def results_table(
         table.add_column("Datum", width=10, no_wrap=True)
     if show_amount:
         table.add_column("Betrag", justify="right", no_wrap=True)
-    table.add_column("Bemerkung", min_width=10, ratio=1, overflow="ellipsis", no_wrap=True)
+    table.add_column("Bemerkung", min_width=12, ratio=2, overflow="ellipsis", no_wrap=True)
 
     for result in results:
         facts = result.facts

@@ -1,0 +1,100 @@
+name: Feature-Wunsch
+description: Eine Verbesserung oder neue Funktion für zopyx-einvoice vorschlagen
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke für den Vorschlag. Bitte beschreibe zuerst das Problem, nicht nur
+        die gewünschte Lösung – oft gibt es einen einfacheren Weg.
+
+        Hinweis: Die Konformitätsprüfung selbst übernimmt die
+        [einvoice](https://github.com/speedata/einvoice)-Binary. Wünsche zu
+        Prüfregeln oder Profilunterstützung gehören deshalb upstream.
+
+  - type: input
+    id: version
+    attributes:
+      label: Version von zopyx-einvoice
+      description: Ausgabe von `zopyx-einvoice --version`.
+      placeholder: "0.1.0"
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: Betriebssystem
+      description: Name und Version; relevant, wenn es um Pfade, Binary-Suche oder Dateisystem-Verhalten geht.
+      placeholder: "macOS 15.3 / Ubuntu 24.04 / Windows 11"
+    validations:
+      required: true
+
+  - type: textarea
+    id: command
+    attributes:
+      label: Kommando
+      description: |
+        Der Aufruf, um den es geht – also was du heute tippst oder tippen
+        möchtest. Wenn der Wunsch nicht an einem Aufruf hängt, bitte
+        `zopyx-einvoice --help` angeben.
+      render: shell
+      placeholder: |
+        zopyx-einvoice rechnungen/ -r --format json
+    validations:
+      required: true
+
+  - type: textarea
+    id: output
+    attributes:
+      label: Ausgabe
+      description: |
+        Was das Tool heute ausgibt (bei Bedarf gekürzt, gerne auch die
+        Zusammenfassung). Bei einem reinen Wunsch ohne Bezug zur Ausgabe
+        genügt "keine".
+      render: shell
+      placeholder: |
+        ... aktuelle Ausgabe ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Welches Problem soll gelöst werden? Wer ist betroffen, und wie oft?
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Vorgeschlagene Lösung
+      description: Wie könnte die Änderung aussehen? Optionen, Ausgabeformat, Verhalten bei Fehlern.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternativen
+      description: Andere Wege, die du erwogen hast – auch Workarounds, die heute funktionieren.
+    validations:
+      required: false
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Zusätzlicher Kontext
+      description: Beispielrechnungen, Profil (ZUGFeRD/Factur-X/XRechnung), Einsatz in CI oder Skripten, Links.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Vor dem Absenden
+      options:
+        - label: Ich habe nach bestehenden Issues und Diskussionen gesucht.
+          required: true

@@ -1,0 +1,12 @@
+# Kontaktlinks, die über der Auswahl der Issue-Formulare erscheinen.
+blank_issues_enabled: false
+contact_links:
+  - name: Sicherheitslücke melden
+    url: https://github.com/zopyx/zopyx-einvoice/blob/main/SECURITY.md
+    about: Sicherheitslücken bitte nicht als öffentliches Issue, sondern per E-Mail an info@zopyx.com (siehe SECURITY.md).
+  - name: Dokumentation
+    url: https://zopyx.github.io/zopyx-einvoice/
+    about: Installation, Benutzung, Ausgabeformate und Exit-Codes.
+  - name: Fragen zur Benutzung
+    url: https://github.com/zopyx/zopyx-einvoice/blob/main/README.md
+    about: Zuerst README und Doku prüfen – viele Fragen zu Aufruf und Exit-Codes sind dort beantwortet.

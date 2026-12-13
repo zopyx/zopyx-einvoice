@@ -19,5 +19,11 @@ Alle nennenswerten Änderungen an diesem Projekt. Format angelehnt an
   bzw. `$XDG_CACHE_HOME`.
 - Wiederholtes Einlesen dataless iCloud-Dateien via `brctl download`.
 - Exit-Codes 0/1/2/3 für Skript- und CI-Nutzung.
-- CI/CD: GitHub Actions für Tests (3.13–3.15), Lint, Build, Doku-Deploy und
-  PyPI-Release.
+- Testsuite mit 173 Tests und 99 % Zeilenabdeckung (`pytest-cov`, Gate bei 90 %),
+  inklusive Integrationstests gegen eine echte `einvoice`-Binary.
+- Dokumentation unter <https://zopyx-einvoice.vercel.app/> (MkDocs Material,
+  deutsch) mit Ablaufgrafik und Beispielausgabe, zusätzlich als GitHub-Pages-Kopie.
+- CI/CD: GitHub Actions für Tests (3.13–3.15), Lint, Coverage, Build,
+  TestPyPI bei Tag, PyPI beim Veröffentlichen des GitHub-Releases, Doku-Deploy.
+- Projektdateien: `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`,
+  Issue-Formulare, Dependabot, `Makefile`, `py.typed`.
