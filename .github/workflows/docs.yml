@@ -1,0 +1,54 @@
+name: Docs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - "mkdocs.yml"
+      - "README.md"
+      - "pyproject.toml"
+      - ".github/workflows/docs.yml"
+  workflow_dispatch:
+
+# mkdocs gh-deploy pusht auf den Branch gh-pages
+permissions:
+  contents: write
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: MkDocs nach gh-pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v10
+        with:
+          python-version: "3.13"
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+      - name: Abhängigkeiten inkl. Doku-Gruppe installieren
+        run: uv sync --locked --group docs
+      - name: mkdocs.yml vorhanden?
+        id: mkdocs
+        run: |
+          if [ -f mkdocs.yml ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::mkdocs.yml nicht gefunden – Doku-Deploy wird übersprungen."
+          fi
+      - name: Git-Identität für gh-deploy setzen
+        if: steps.mkdocs.outputs.present == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Bauen und deployen
+        if: steps.mkdocs.outputs.present == 'true'
+        run: uv run --no-sync mkdocs gh-deploy --force

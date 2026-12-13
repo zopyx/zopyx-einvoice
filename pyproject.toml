@@ -39,7 +39,6 @@ Changelog = "https://github.com/zopyx/zopyx-einvoice/blob/main/CHANGELOG.md"
 [dependency-groups]
 dev = [
   "pytest>=8.3",
-  "pytest-asyncio>=0.24",
   "ruff>=0.9",
 ]
 docs = [
@@ -55,6 +54,8 @@ target-version = "py313"
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B", "SIM", "C4", "RUF"]
+# Deutschsprachige Texte enthalten typografische Zeichen (Gedankenstrich, Anführungszeichen)
+ignore = ["RUF001", "RUF002", "RUF003"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["E501"]

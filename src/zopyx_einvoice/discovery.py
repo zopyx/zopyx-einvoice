@@ -74,12 +74,23 @@ def collect(
     return files
 
 
-def format_path(path: Path, base: Path | None = None) -> str:
-    """Kurzform eines Pfads für die Ausgabe."""
+def format_path(path: Path, base: Path | None = None, max_length: int = 60) -> str:
+    """Kurzform eines Pfads für die Ausgabe (lange Pfade werden vorne gekürzt)."""
     base = base or Path.cwd()
     try:
         rel = path.resolve().relative_to(base.resolve())
+        text = rel.as_posix() or path.name
     except ValueError:
-        return str(path)
-    text = rel.as_posix()
-    return text if text else path.name
+        text = str(path)
+    if len(text) <= max_length:
+        return text
+
+    keep: list[str] = []
+    size = 0
+    for part in reversed(text.split("/")):
+        extra = len(part) + (1 if keep else 0)
+        if keep and size + extra > max_length - 2:
+            break
+        keep.insert(0, part)
+        size += extra
+    return "…/" + "/".join(keep)

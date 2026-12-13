@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 from dataclasses import dataclass, field
 from enum import StrEnum
 from pathlib import Path
@@ -93,9 +94,7 @@ class Facts:
             buyer=buyer,
             profile=str(inv.get("profile") or ""),
             invoice_type=str(inv.get("type") or ""),
-            grand_total=str(
-                totals.get("grand_total") or totals.get("due_payable_amount") or ""
-            ),
+            grand_total=str(totals.get("grand_total") or totals.get("due_payable_amount") or ""),
             currency=str(inv.get("currency") or ""),
             line_count=inv.get("line_count")
             if isinstance(inv.get("line_count"), int)
@@ -122,10 +121,8 @@ class FileResult:
     def to_dict(self, *, base: Path | None = None) -> dict[str, Any]:
         path = self.path
         if base is not None:
-            try:
+            with contextlib.suppress(ValueError):
                 path = path.relative_to(base)
-            except ValueError:
-                pass
         return {
             "file": str(path),
             "status": str(self.status),
@@ -194,9 +191,12 @@ def classify(
     if error:
         result.error = error
         lowered = error.lower()
-        if "no embedded files" in lowered or "not a zugferd" in lowered:
-            result.status = Status.NOT_ZUGFERD
-        elif "unsupported file" in lowered or "unknown file extension" in lowered:
+        if (
+            "no embedded files" in lowered
+            or "not a zugferd" in lowered
+            or "unsupported file" in lowered
+            or "unknown file extension" in lowered
+        ):
             result.status = Status.NOT_ZUGFERD
         else:
             result.status = Status.ERROR

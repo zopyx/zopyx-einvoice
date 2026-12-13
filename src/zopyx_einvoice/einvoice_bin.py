@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import os
 import platform
+import re
 import shutil
 import stat
 import subprocess
@@ -39,6 +40,9 @@ _COMMON_LOCATIONS = (
     "/opt/homebrew/bin/einvoice",
     "/usr/local/bin/einvoice",
 )
+
+#: Versionsausgabe muss wie ``einvoice v0.1.1`` (oder ``0.1.1``) aussehen.
+_VERSION_RE = re.compile(r"\d+\.\d+")
 
 
 class EinvoiceNotFound(RuntimeError):
@@ -89,7 +93,11 @@ def probe_version(path: Path, timeout: float = 15.0) -> str:
     except (OSError, subprocess.SubprocessError):
         return ""
     out = (proc.stdout or "").strip() or (proc.stderr or "").strip()
-    return out.splitlines()[0].strip() if out else ""
+    first = out.splitlines()[0].strip() if out else ""
+    # Nur echte Versionsausgaben akzeptieren (kein Traceback einer kaputten Binary)
+    if proc.returncode != 0 or not _VERSION_RE.search(first):
+        return ""
+    return first
 
 
 def _candidates(explicit: str | os.PathLike[str] | None) -> list[tuple[Path, str]]:
@@ -110,12 +118,18 @@ def _candidates(explicit: str | os.PathLike[str] | None) -> list[tuple[Path, str
 
 
 def find(explicit: str | os.PathLike[str] | None = None) -> EinvoiceBinary | None:
-    """Sucht eine lauffähige einvoice-Binary, ohne etwas zu installieren."""
+    """Sucht eine lauffähige einvoice-Binary, ohne etwas zu installieren.
+
+    Wird ein Pfad explizit vorgegeben, gilt ausschließlich dieser – es wird
+    nicht stillschweigend auf eine andere Binary aus dem ``PATH`` ausgewichen.
+    """
     for path, origin in _candidates(explicit):
         if _is_executable(path):
             version = probe_version(path)
             if version:
                 return EinvoiceBinary(path=path.resolve(), version=version, origin=origin)
+        if explicit and origin == "--einvoice":
+            return None
     return None
 
 
@@ -186,9 +200,9 @@ def install_from_release(*, version: str = DEFAULT_GO_VERSION, timeout: float = 
     with tempfile.TemporaryDirectory(prefix="zopyx-einvoice-") as tmp:
         archive = Path(tmp) / asset
         try:
-            with urllib.request.urlopen(url, timeout=timeout) as resp:  # noqa: S310
+            with urllib.request.urlopen(url, timeout=timeout) as resp:
                 archive.write_bytes(resp.read())
-        except Exception as exc:  # noqa: BLE001 - Netzwerkfehler bündeln
+        except Exception as exc:
             raise EinvoiceNotFound(f"Download von {url} fehlgeschlagen: {exc}") from exc
 
         member = _extract_binary(archive, Path(tmp))

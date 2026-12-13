@@ -1,0 +1,71 @@
+site_name: zopyx-einvoice
+site_description: Prüfung von PDF- und XML-Rechnungen auf ZUGFeRD-, Factur-X- und XRechnung-Konformität (EN 16931)
+site_url: https://zopyx.github.io/zopyx-einvoice/
+repo_url: https://github.com/zopyx/zopyx-einvoice
+repo_name: zopyx/zopyx-einvoice
+edit_uri: edit/main/docs/
+copyright: MIT-Lizenz · Andreas Jung / ZOPYX
+
+theme:
+  name: material
+  language: de
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - content.code.copy
+    - search.suggest
+    - search.highlight
+    - toc.follow
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Dunkles Design aktivieren
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Helles Design aktivieren
+
+nav:
+  - Startseite: index.md
+  - Installation: installation.md
+  - Benutzung: benutzung.md
+  - Ausgabeformate: ausgabe.md
+  - E-Rechnung und Prüfung: einvoice.md
+  - Entwicklung: entwicklung.md
+
+plugins:
+  - search:
+      lang: de
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/zopyx/zopyx-einvoice
+      name: Quellcode auf GitHub
+
+extra_css:
+  - stylesheets/extra.css

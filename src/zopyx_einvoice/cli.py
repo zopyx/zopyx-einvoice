@@ -51,9 +51,15 @@ Exit-Codes:
 """
 
 
-def build_parser() -> argparse.ArgumentParser:
+def _prog_name() -> str:
+    """Name des tatsächlich aufgerufenen Kommandos (Alias ``zugferd-check``)."""
+    argv0 = Path(sys.argv[0]).name if sys.argv and sys.argv[0] else ""
+    return argv0 if argv0 in {"zopyx-einvoice", "zugferd-check"} else "zopyx-einvoice"
+
+
+def build_parser(prog: str | None = None) -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="zopyx-einvoice",
+        prog=prog or _prog_name(),
         description=(
             "Prüft PDF- und XML-Rechnungen auf ZUGFeRD-/Factur-X-/XRechnung-Konformität "
             "(EN 16931) mit dem einvoice-Validator."
@@ -61,7 +67,9 @@ def build_parser() -> argparse.ArgumentParser:
         epilog=EPILOG,
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
-    parser.add_argument("paths", nargs="*", metavar="PATH", help="Datei(en) und/oder Verzeichnis(se)")
+    parser.add_argument(
+        "paths", nargs="*", metavar="PATH", help="Datei(en) und/oder Verzeichnis(se)"
+    )
     parser.add_argument(
         "-r", "--recursive", action="store_true", help="Verzeichnisse rekursiv durchsuchen"
     )
@@ -81,7 +89,9 @@ def build_parser() -> argparse.ArgumentParser:
         "-v", "--verbose", action="store_true", help="Details für alle Dateien anzeigen"
     )
     parser.add_argument("-q", "--quiet", action="store_true", help="nur Zusammenfassung ausgeben")
-    parser.add_argument("--no-progress", action="store_true", help="keinen Fortschrittsbalken zeigen")
+    parser.add_argument(
+        "--no-progress", action="store_true", help="keinen Fortschrittsbalken zeigen"
+    )
     parser.add_argument("--no-color", action="store_true", help="Ausgabe ohne Farben")
     parser.add_argument(
         "--fail-on-warning",
@@ -224,9 +234,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.format == "json":
         print(render_json(build_payload(results, summary, base=base, einvoice=einvoice_meta)))
     elif args.format == "text":
-        body = render_text(results, base=base)
-        if body:
-            print(body)
+        if not args.quiet:
+            body = render_text(results, base=base)
+            if body:
+                print(body)
         print(
             f"# {summary.total} Datei(en): {summary.valid} gültig, "
             f"{summary.invalid} ungültig, {summary.errors} Fehler, "

@@ -47,20 +47,21 @@ def fmt_amount(raw: str, currency: str = "") -> str:
 
 
 def _status_text(result: FileResult) -> Text:
-    return Text(
-        f"{result.status.glyph} {result.status.label}", style=_STATUS_STYLE[result.status]
-    )
+    return Text(f"{result.status.glyph} {result.status.label}", style=_STATUS_STYLE[result.status])
 
 
 def _note(result: FileResult) -> Text:
+    """Kurzer Statusvermerk für die Ergebnistabelle (Details stehen im Panel)."""
     if result.status is Status.INVALID:
-        return Text(f"{len(result.violations)} Verstoß/Verstöße", style="red")
+        count = len(result.violations)
+        return Text(f"{count} Verstoß" if count == 1 else f"{count} Verstöße", style="red")
     if result.status is Status.ERROR:
-        return Text(result.error or "Fehler bei der Prüfung", style="yellow", overflow="fold")
+        return Text("nicht lesbar", style="yellow")
     if result.status is Status.NOT_ZUGFERD:
-        return Text("keine eingebettete E-Rechnung (XML)", style="cyan")
+        return Text("kein eingebettetes XML", style="cyan")
     if result.warnings:
-        return Text(f"{len(result.warnings)} Hinweis(e)", style="yellow")
+        count = len(result.warnings)
+        return Text(f"{count} Hinweis" if count == 1 else f"{count} Hinweise", style="yellow")
     return Text("—", style="dim")
 
 
@@ -75,10 +76,10 @@ def results_table(results: list[FileResult], *, base: Path | None = None) -> Tab
     table.add_column("", width=2, no_wrap=True)
     table.add_column("Datei", ratio=3, overflow="ellipsis", no_wrap=True)
     table.add_column("Profil", ratio=1, overflow="ellipsis", no_wrap=True)
-    table.add_column("Rechnung", ratio=1, no_wrap=True)
+    table.add_column("Rechnung", ratio=1, overflow="ellipsis", no_wrap=True)
     table.add_column("Datum", width=10, no_wrap=True)
     table.add_column("Betrag", justify="right", no_wrap=True)
-    table.add_column("Bemerkung", ratio=2, overflow="fold")
+    table.add_column("Bemerkung", ratio=2, overflow="ellipsis", no_wrap=True)
 
     for result in results:
         facts = result.facts
@@ -118,7 +119,11 @@ def summary_line(summary: Summary) -> Text:
 def header(summary: Summary, einvoice_version: str = "") -> Panel:
     parts = [f"{summary.total} Datei(en) geprüft"]
     if einvoice_version:
-        parts.append(f"einvoice {einvoice_version}")
+        label = einvoice_version
+        if label.lower().startswith("einvoice"):
+            parts.append(label)
+        else:
+            parts.append(f"einvoice {label}")
     parts.append(f"{summary.duration:.1f} s")
     body = Group(
         Text(" · ".join(parts), style="dim"),
@@ -187,7 +192,9 @@ def detail_panel(result: FileResult, *, base: Path | None = None, verbose: bool 
 
     if result.error:
         parts.append(Text(""))
-        parts.append(Text(result.error, style="yellow" if result.status is not Status.INVALID else "red"))
+        parts.append(
+            Text(result.error, style="yellow" if result.status is not Status.INVALID else "red")
+        )
 
     if result.violations:
         parts.append(Text(""))
@@ -235,7 +242,12 @@ def render_rich(
         console.print(results_table(results, base=base))
 
     problems = [r for r in results if r.status.is_finding or r.warnings]
-    detail_targets = problems if not verbose else [r for r in results if r.status is not Status.NOT_ZUGFERD]
+    if quiet:
+        detail_targets: list[FileResult] = []
+    elif verbose:
+        detail_targets = [r for r in results if r.status is not Status.NOT_ZUGFERD]
+    else:
+        detail_targets = problems
     if detail_targets:
         console.print(Text("Details", style="bold"))
         for result in detail_targets:

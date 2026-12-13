@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import json
 import subprocess
 import time
@@ -27,7 +28,7 @@ class CommandOutput:
 
     @property
     def text(self) -> str:
-        return (self.stdout.strip() or self.stderr.strip())
+        return self.stdout.strip() or self.stderr.strip()
 
 
 async def _run(argv: Sequence[str]) -> CommandOutput:
@@ -65,19 +66,19 @@ def _parse_json(text: str) -> dict[str, Any] | None:
 
 def _materialize(path: Path) -> bool:
     """Fordert eine dataless iCloud-Datei über ``brctl`` an."""
-    try:
+    with contextlib.suppress(OSError, subprocess.SubprocessError):
         subprocess.run(
             ["brctl", "download", str(path)],
             capture_output=True,
             timeout=120,
             check=False,
         )
-    except (OSError, subprocess.SubprocessError):
-        pass
     return wait_for_readable(path, timeout=60.0)
 
 
-async def _invoke(binary: str, args: Sequence[str], path: Path) -> tuple[CommandOutput, dict | None]:
+async def _invoke(
+    binary: str, args: Sequence[str], path: Path
+) -> tuple[CommandOutput, dict | None]:
     last = CommandOutput(returncode=1, stdout="", stderr="")
     data: dict[str, Any] | None = None
     for attempt in range(1, _MAX_ATTEMPTS + 1):
