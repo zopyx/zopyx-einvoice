@@ -1,3 +1,10 @@
+/* zopyx-einvoice – Anpassungen am Material-Theme */
+
+:root {
+  --zx-indigo: #4f46e5;
+  --zx-cyan: #0891b2;
+}
+
 /* Tabellen über die volle Textbreite statt auf Inhaltsbreite */
 .md-typeset__table {
   display: block;
@@ -12,4 +19,69 @@
 /* Lange Regel-IDs und Pfade in Tabellenzellen umbrechen */
 .md-typeset table:not([class]) code {
   white-space: normal;
+}
+
+/* Hero auf der Startseite */
+.md-typeset .hero {
+  border-left: 3px solid var(--zx-indigo);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--zx-indigo) 8%, transparent),
+    transparent 85%
+  );
+  padding: 1rem 1.2rem;
+  margin: 0 0 1.6rem;
+  border-radius: 0 0.4rem 0.4rem 0;
+}
+
+.md-typeset .hero p {
+  font-size: 0.85rem;
+  max-width: 46rem;
+}
+
+.md-typeset .hero .md-button {
+  margin: 0.4rem 0.4rem 0 0;
+}
+
+/* Karten etwas präsenter */
+.md-typeset .grid.cards > ul > li {
+  border-radius: 0.6rem;
+  transition: border-color 120ms, box-shadow 120ms, transform 120ms;
+}
+
+.md-typeset .grid.cards > ul > li:hover {
+  border-color: var(--zx-indigo);
+  box-shadow: 0 6px 20px rgba(79, 70, 229, 0.12);
+  transform: translateY(-2px);
+}
+
+.md-typeset .grid.cards > ul > li > hr {
+  margin: 0.6rem 0;
+  border-bottom-color: color-mix(in srgb, var(--zx-indigo) 35%, transparent);
+}
+
+/* Icons in den Karten */
+.md-typeset .grid.cards .lg {
+  color: var(--zx-indigo);
+}
+
+/* Startseiten-Codeblock etwas ruhiger */
+.md-typeset .hero + pre + .highlight,
+.md-typeset pre > code {
+  font-size: 0.72rem;
+}
+
+/* Bilder (Infografik) nicht anschneiden */
+.md-typeset img {
+  border-radius: 0.4rem;
+}
+
+/* Kopfzeile der Tabelle hervorheben */
+.md-typeset table:not([class]) th {
+  background-color: color-mix(in srgb, var(--zx-indigo) 6%, transparent);
+}
+
+/* Suchtreffer-Farbe an die Marke anpassen */
+[data-md-color-scheme="default"] {
+  --md-accent-fg-color: var(--zx-indigo);
 }

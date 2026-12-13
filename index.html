@@ -10,7 +10,7 @@
       
       
       
-        <link rel="canonical" href="https://zopyx.github.io/zopyx-einvoice/">
+        <link rel="canonical" href="https://zopyx-einvoice.vercel.app/">
       
       
       
@@ -20,7 +20,7 @@
         
       
       
-      <link rel="icon" href="assets/images/favicon.png">
+      <link rel="icon" href="assets/logo.svg">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
@@ -96,8 +96,7 @@
   <nav class="md-header__inner md-grid" aria-label="Kopfzeile">
     <a href="." title="zopyx-einvoice" class="md-header__button md-logo" aria-label="zopyx-einvoice" data-md-component="logo">
       
-  
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+  <img src="assets/logo.svg" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -171,6 +170,11 @@
       </label>
       <nav class="md-search__options" aria-label="Suche">
         
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Teilen" aria-label="Teilen" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
         <button type="reset" class="md-search__icon md-icon" title="Zurücksetzen" aria-label="Zurücksetzen" tabindex="-1">
           
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
@@ -234,8 +238,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="." title="zopyx-einvoice" class="md-nav__button md-logo" aria-label="zopyx-einvoice" data-md-component="logo">
       
-  
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+  <img src="assets/logo.svg" alt="logo">
 
     </a>
     zopyx-einvoice
@@ -322,10 +325,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#funktionsumfang" class="md-nav__link">
+  <a href="#was-es-kann" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Funktionsumfang
+        Was es kann
       
     </span>
   </a>
@@ -333,10 +336,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#schnellstart" class="md-nav__link">
+  <a href="#wie-es-arbeitet" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Schnellstart
+        Wie es arbeitet
       
     </span>
   </a>
@@ -551,10 +554,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#funktionsumfang" class="md-nav__link">
+  <a href="#was-es-kann" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Funktionsumfang
+        Was es kann
       
     </span>
   </a>
@@ -562,10 +565,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#schnellstart" class="md-nav__link">
+  <a href="#wie-es-arbeitet" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Schnellstart
+        Wie es arbeitet
       
     </span>
   </a>
@@ -604,55 +607,81 @@
 
 
 <h1 id="zopyx-einvoice">zopyx-einvoice<a class="headerlink" href="#zopyx-einvoice" title="Permanent link">&para;</a></h1>
-<p><code>zopyx-einvoice</code> prüft PDF- und XML-Rechnungen auf Konformität mit
-<strong>ZUGFeRD</strong>, <strong>Factur-X</strong> und <strong>XRechnung</strong> nach <strong>EN 16931</strong> und gibt das
-Ergebnis als lesbaren Report, als Klartext oder als JSON aus.</p>
-<p>Die eigentliche Validierung übernimmt der Go-Validator
-<a href="https://github.com/speedata/einvoice"><code>speedata/einvoice</code></a> mit den
-EN-16931-Kernregeln, den PEPPOL-BIS-3.0-Regeln sowie den BR-HYBRID-Regeln für
-die Einbettung in PDF. <code>zopyx-einvoice</code> übernimmt Dateiauswahl,
-Parallelisierung, die Beschaffung der Binary und die Aufbereitung der
-Ergebnisse.</p>
+<div class="hero">
+<p><strong>Rechnungen prüfen, bevor die Buchhaltung es merkt.</strong>
+<code>zopyx-einvoice</code> validiert PDF- und XML-Rechnungen gegen ZUGFeRD, Factur-X und
+XRechnung (EN 16931) und zeigt in einem Durchlauf, welche Datei konform ist –
+und welche Regel warum verletzt wird.</p>
+<p><a class="md-button md-button--primary" href="installation/">Installieren</a>
+<a class="md-button" href="benutzung/">Benutzung</a>
+<a class="md-button" href="https://github.com/zopyx/zopyx-einvoice">GitHub</a></p>
+</div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">$ </span>zopyx-einvoice<span class="w"> </span>.<span class="w">   </span><span class="c1"># oder: uvx zopyx-einvoice ~/Documents/Rechnungen/2026/04</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="go">╭───────────────────────── ZUGFeRD / Factur-X Prüfung ─────────────────────────╮</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="go">│ 3 Datei(en) geprüft · einvoice v0.1.1 · 0.1 s                                │</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="go">│                                                                              │</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="go">│ ✓ 1 gültig   ✗ 1 ungültig   – 1 keine E-Rechnung                             │</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="go">╰─────────────────────────────────────────────────────── zopyx-einvoice 0.1.0 ─╯</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="go">1 Rechnung(en) mit Befunden, 1 ohne eingebettete E-Rechnung.</span>
+</code></pre></div>
 <p><img alt="Ablauf der Prüfung" src="assets/ablauf.svg" /></p>
-<h2 id="funktionsumfang">Funktionsumfang<a class="headerlink" href="#funktionsumfang" title="Permanent link">&para;</a></h2>
+<h2 id="was-es-kann">Was es kann<a class="headerlink" href="#was-es-kann" title="Permanent link">&para;</a></h2>
+<div class="grid cards">
 <ul>
-<li><strong>PDF und XML</strong>: hybride ZUGFeRD-/Factur-X-PDFs werden einschließlich der
-  XMP-Metadaten und des eingebetteten XML geprüft.</li>
-<li><strong>Verzeichnisse</strong>: mit <code>-r</code> rekursiv, mehrere Pfade gemischt, doppelte
-  Treffer werden über den aufgelösten Pfad entfernt.</li>
-<li><strong>Parallel</strong>: mehrere Dateien gleichzeitig, mit Fortschrittsbalken.</li>
-<li><strong>Drei Ausgabeformate</strong>: <code>rich</code> (Default), <code>text</code> für CI-Logs und <code>json</code>
-  inklusive <code>--json-out</code>.</li>
-<li><strong>Kopfdaten im Report</strong>: Rechnungsnummer, Datum, Verkäufer, Käufer, Profil,
-  Summe und Positionszahl, dazu Regelverstöße mit Regel-ID und Beschreibung.</li>
-<li><strong>einvoice bei Bedarf</strong>: <code>--install-einvoice</code> baut die Binary mit
-  <code>go install</code>, ohne Go wird das vorgebaute Release-Binary geladen.</li>
-<li><strong>iCloud-tauglich</strong>: dataless Dateien werden über <code>brctl download</code>
-  materialisiert und der Aufruf wird wiederholt.</li>
-<li><strong>Exit-Codes</strong> 0/1/2/3 für Skripte und CI.</li>
+<li>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m23.5 17-5 5-3.5-3.5 1.5-1.5 2 2 3.5-3.5zM6 2a2 2 0 0 0-2 2v16c0 1.11.89 2 2 2h7.81c-.36-.62-.61-1.3-.73-2H6V4h7v5h5v4.08c.33-.05.67-.08 1-.08.34 0 .67.03 1 .08V8l-6-6M8 12v2h8v-2m-8 4v2h5v-2Z"/></svg></span> <strong>PDF und XML</strong></p>
+<hr />
+<p>Hybride ZUGFeRD-/Factur-X-PDFs werden inklusive XMP-Metadaten und
+eingebettetem XML geprüft – nicht nur das sichtbare PDF.</p>
+</li>
+<li>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5h6v6H3zm2 2v2h2V7zm6 0h10v2H11zm0 8h10v2H11zm-6 5-3.5-3.5 1.41-1.41L5 17.17l4.59-4.58L11 14z"/></svg></span> <strong>Regelverstöße mit ID</strong></p>
+<hr />
+<p>Jeder Befund kommt mit Regel-ID (<code>BR-DE-24-a</code>), Meldung und Klartext-
+Beschreibung, gruppiert je Datei.</p>
+</li>
+<li>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 2v11h3v9l7-12h-4l4-8z"/></svg></span> <strong>Parallel und schnell</strong></p>
+<hr />
+<p>Mehrere Dateien gleichzeitig, ganze Verzeichnisse mit <code>-r</code>, dedupliziert
+über den aufgelösten Pfad.</p>
+</li>
+<li>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 1 8 5h3v9h2V5h3m2 18H6a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3v2H6v12h12V9h-3V7h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2"/></svg></span> <strong>Drei Ausgabeformate</strong></p>
+<hr />
+<p>Rich-Report für Menschen, Klartext für CI-Logs, JSON (<code>--json-out</code>) für
+die Weiterverarbeitung.</p>
+</li>
+<li>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-4v2h1a1 1 0 0 1 1 1h7v2h-7a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1H2v-2h7a1 1 0 0 1 1-1h1v-2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-5 11.5 4.5-4.5H13V6h-2v4H7.5z"/></svg></span> <strong>einvoice bei Bedarf</strong></p>
+<hr />
+<p>Fehlt die Validator-Binary, baut <code>--install-einvoice</code> sie per
+<code>go install</code> – ohne Go wird das Release-Binary geladen.</p>
+</li>
+<li>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 19c0 .34.04.67.09 1H6.5c-1.5 0-2.81-.5-3.89-1.57C1.54 17.38 1 16.09 1 14.58q0-1.95 1.17-3.48C3.34 9.57 4 9.43 5.25 9.15c.42-1.53 1.25-2.77 2.5-3.72S10.42 4 12 4c1.95 0 3.6.68 4.96 2.04S19 9.05 19 11c1.15.13 2.1.63 2.86 1.5.51.57.84 1.21 1 1.92A5.9 5.9 0 0 0 19 13h-2v-2c0-1.38-.5-2.56-1.46-3.54C14.56 6.5 13.38 6 12 6s-2.56.5-3.54 1.46C7.5 8.44 7 9.62 7 11h-.5c-.97 0-1.79.34-2.47 1.03-.69.68-1.03 1.5-1.03 2.47s.34 1.79 1.03 2.5c.68.66 1.5 1 2.47 1h6.59c-.05.33-.09.66-.09 1m4.75.43-1.59-1.59L15 19l2.75 3 4.75-4.75-1.16-1.41z"/></svg></span> <strong>Exit-Codes für CI</strong></p>
+<hr />
+<p><code>0</code> konform, <code>1</code> Befund, <code>2</code> Aufruffehler, <code>3</code> Validator fehlt – direkt
+als Gate in Pipelines nutzbar.</p>
+</li>
 </ul>
-<h2 id="schnellstart">Schnellstart<a class="headerlink" href="#schnellstart" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>uvx<span class="w"> </span>zopyx-einvoice<span class="w"> </span>Rechnung.pdf
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>╭───────────── ZUGFeRD / Factur-X Prüfung ─────────────╮
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>│ 14 Datei(en) geprüft · einvoice v0.1.1 · 2.4 s       │
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>│                                                       │
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>│ ✓ 11 gültig   ✗ 2 ungültig   – 1 keine E-Rechnung     │
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>╰──────────────────────────  zopyx-einvoice 0.1.0 ─────╯
-</code></pre></div>
-<p>Voraussetzung ist eine erreichbare <code>einvoice</code>-Binary. Wie sie gefunden oder
-beschafft wird, steht unter <a href="installation/">Installation</a>. Alle Optionen und
-Beispiele stehen unter <a href="benutzung/">Benutzung</a>, die Formate und das
-JSON-Schema unter <a href="ausgabe/">Ausgabeformate</a>.</p>
+</div>
+<h2 id="wie-es-arbeitet">Wie es arbeitet<a class="headerlink" href="#wie-es-arbeitet" title="Permanent link">&para;</a></h2>
+<p><code>zopyx-einvoice</code> ruft für jede Datei <code>einvoice info</code> und <code>einvoice validate</code>
+auf, klassifiziert das Ergebnis und rendert es. Die Validierung selbst
+übernimmt der Go-Validator <a href="https://github.com/speedata/einvoice">speedata/einvoice</a>
+mit den EN-16931-Kernregeln, PEPPOL BIS 3.0, den deutschen BR-DE-Regeln und
+den BR-HYBRID-Regeln für die PDF-Einbettung.</p>
 <h2 id="weiterlesen">Weiterlesen<a class="headerlink" href="#weiterlesen" title="Permanent link">&para;</a></h2>
 <ul>
-<li><a href="installation/">Installation</a> – Installation des Pakets und der
-  <code>einvoice</code>-Binary</li>
+<li><a href="installation/">Installation</a> – Paket und <code>einvoice</code>-Binary einrichten</li>
 <li><a href="benutzung/">Benutzung</a> – Optionen, Beispiele, Exit-Codes</li>
 <li><a href="ausgabe/">Ausgabeformate</a> – Rich-Report, Klartext, JSON-Schema</li>
 <li><a href="einvoice/">E-Rechnung und Prüfung</a> – Hintergrund zu EN 16931, ZUGFeRD,
-  Factur-X, XRechnung und den Prüfregeln</li>
+  Factur-X, XRechnung</li>
 <li><a href="entwicklung/">Entwicklung</a> – lokales Setup, Tests, Doku-Build</li>
+<li><a href="changelog/">Changelog</a> – Änderungen je Version</li>
 </ul>
 
 
@@ -735,6 +764,14 @@ JSON-Schema unter <a href="ausgabe/">Ausgabeformate</a>.</p>
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
     </a>
   
+    
+    
+    
+    
+    <a href="https://pypi.org/project/zopyx-einvoice/" target="_blank" rel="noopener" title="Paket auf PyPI" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.8 200.5c-7.7-30.9-22.3-54.2-53.4-54.2h-40.1v47.4c0 36.8-31.2 67.8-66.8 67.8H172.7c-29.2 0-53.4 25-53.4 54.3v101.8c0 29 25.2 46 53.4 54.3 33.8 9.9 66.3 11.7 106.8 0 26.9-7.8 53.4-23.5 53.4-54.3v-40.7H226.2v-13.6h160.2c31.1 0 42.6-21.7 53.4-54.2 11.2-33.5 10.7-65.7 0-108.6M286.2 444.7a20.4 20.4 0 1 1 0-40.7 20.4 20.4 0 1 1 0 40.7M167.8 248.1h106.8c29.7 0 53.4-24.5 53.4-54.3V91.9c0-29-24.4-50.7-53.4-55.6-35.8-5.9-74.7-5.6-106.8.1-45.2 8-53.4 24.7-53.4 55.6v40.7h106.9v13.6h-147c-31.1 0-58.3 18.7-66.8 54.2-9.8 40.7-10.2 66.1 0 108.6 7.6 31.6 25.7 54.2 56.8 54.2H101v-48.8c0-35.3 30.5-66.4 66.8-66.4m-6.6-183.4a20.4 20.4 0 1 1 0 40.8 20.4 20.4 0 1 1 0-40.8"/></svg>
+    </a>
+  
 </div>
       
     </div>
@@ -746,11 +783,13 @@ JSON-Schema unter <a href="ausgabe/">Ausgabeformate</a>.</p>
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
     
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.top", "navigation.footer", "content.code.copy", "search.suggest", "search.highlight", "toc.follow"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "In Zwischenablage kopiert", "clipboard.copy": "In Zwischenablage kopieren", "search.result.more.one": "1 weiteres Suchergebnis auf dieser Seite", "search.result.more.other": "# weitere Suchergebnisse auf dieser Seite", "search.result.none": "Keine Suchergebnisse", "search.result.one": "1 Suchergebnis", "search.result.other": "# Suchergebnisse", "search.result.placeholder": "Suchbegriff eingeben", "search.result.term.missing": "Es fehlt", "select.version": "Version ausw\u00e4hlen"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "content.code.copy", "content.code.select", "content.tooltips", "search.suggest", "search.highlight", "search.share", "toc.follow"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "In Zwischenablage kopiert", "clipboard.copy": "In Zwischenablage kopieren", "search.result.more.one": "1 weiteres Suchergebnis auf dieser Seite", "search.result.more.other": "# weitere Suchergebnisse auf dieser Seite", "search.result.none": "Keine Suchergebnisse", "search.result.one": "1 Suchergebnis", "search.result.other": "# Suchergebnisse", "search.result.placeholder": "Suchbegriff eingeben", "search.result.term.missing": "Es fehlt", "select.version": "Version ausw\u00e4hlen"}, "version": null}</script>
     
     
       <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
