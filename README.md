@@ -3,7 +3,11 @@
 [![CI](https://github.com/zopyx/zopyx-einvoice/actions/workflows/ci.yml/badge.svg)](https://github.com/zopyx/zopyx-einvoice/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/zopyx-einvoice.svg)](https://pypi.org/project/zopyx-einvoice/)
 [![Python](https://img.shields.io/badge/python-3.13%20%7C%203.14%20%7C%203.15-blue.svg)](https://pypi.org/project/zopyx-einvoice/)
+[![coverage](https://img.shields.io/badge/coverage-%E2%89%A590%25-brightgreen.svg)](#tests-und-testabdeckung)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Docs](https://img.shields.io/badge/docs-zopyx.github.io-blue.svg)](https://zopyx.github.io/zopyx-einvoice/)
+
+<img src="docs/assets/ablauf.svg" alt="Ablauf: Rechnungen werden parallel von einvoice info und einvoice validate geprüft, klassifiziert und als Rich-Report, Text oder JSON ausgegeben" width="100%">
 
 Prüft PDF- und XML-Rechnungen auf **ZUGFeRD-/Factur-X-/XRechnung-Konformität (EN 16931)**
 und liefert einen lesbaren Rich-Report, Klartext oder JSON.
@@ -35,6 +39,13 @@ Dateiauswahl, Parallelisierung, Binary-Beschaffung und Aufbereitung der Ergebnis
 uvx zopyx-einvoice --help              # ohne Installation ausprobieren
 uv tool install zopyx-einvoice         # dauerhaft installieren
 pipx install zopyx-einvoice            # Alternative
+```
+
+Vorabversionen liegen auf TestPyPI:
+
+```bash
+uvx --index-url https://test.pypi.org/simple/ \
+    --extra-index-url https://pypi.org/simple/ zopyx-einvoice --version
 ```
 
 Voraussetzung ist eine erreichbare `einvoice`-Binary:
@@ -145,13 +156,42 @@ Ausführliche Doku: <https://zopyx.github.io/zopyx-einvoice/>
 git clone git@github.com:zopyx/zopyx-einvoice.git
 cd zopyx-einvoice
 uv sync
-uv run pytest
+uv run pytest                     # Unit- + Integrationstests, mit Coverage
+uv run pytest -m "not integration"  # nur Unit-Tests (ohne einvoice-Binary)
 uv run ruff check . && uv run ruff format --check .
-uv run mkdocs serve --group docs     # lokale Doku
+uv run --group docs mkdocs serve  # lokale Doku
 ```
 
+Alternativ über das [`Makefile`](Makefile): `make test`, `make lint`, `make docs`,
+`make build`.
+
 Integrationstests laufen nur, wenn eine `einvoice`-Binary verfügbar ist
-(sonst `-m "not integration"`).
+(sonst überspringen sie sich). In der CI baut der Job `integration` die Binary
+per `go install` und führt sie aus.
+
+## Tests und Testabdeckung
+
+Die Testsuite deckt alle vier Ergebniszustände, die CLI-Optionen und
+Exit-Codes, die Dateiauswahl inklusive Dedupe und Pfadkürzung, die
+einvoice-Beschaffung (go install, Release-Download, Fehlerpfade), den
+Wiederholungsmechanismus für dataless iCloud-Dateien sowie die drei
+Ausgabeformate ab. Netzwerk- und Go-Aufrufe sind in den Tests gemockt, die
+Integrationstests laufen gegen eine echte `einvoice`-Binary.
+
+```bash
+uv run pytest --cov --cov-report=term-missing   # Coverage-Bericht
+uv run coverage html && open htmlcov/index.html  # HTML-Bericht
+```
+
+Die Zeilenabdeckung liegt bei über 90 %; der CI-Job schlägt fehl, wenn sie
+unter diesen Wert fällt. Details je Modul stehen im Job-Log.
+
+## Mitwirken
+
+- [`CONTRIBUTING.md`](CONTRIBUTING.md) – Setup, Commit-Konventionen, PR-Ablauf
+- [`SECURITY.md`](SECURITY.md) – Schwachstellen bitte per E-Mail, nicht als Issue
+- [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) – Verhaltenskodex
+- [`CHANGELOG.md`](CHANGELOG.md) – Änderungen je Version
 
 ## Lizenz
 

@@ -1,7 +1,9 @@
 name: Release
 
-# Wird durch Tags wie v0.1.0 ausgelöst. workflow_dispatch baut nur die Artefakte,
-# veröffentlicht aber nichts (siehe if-Bedingungen unten).
+# Tag v* → Artefakte bauen, auf TestPyPI veröffentlichen und ein
+# GitHub-Pre-Release anlegen. Das echte PyPI-Release entsteht erst, wenn das
+# GitHub-Release als "Latest" (nicht Pre-Release) veröffentlicht wird
+# (siehe publish-pypi.yml).
 on:
   push:
     tags:
@@ -18,7 +20,7 @@ jobs:
   build:
     name: Build (Wheel + SDist)
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -32,6 +34,10 @@ jobs:
         run: uv build
       - name: Metadaten prüfen (twine)
         run: uvx twine check dist/*
+      - name: Tests inklusive Coverage-Gate
+        run: |
+          uv sync --locked
+          uv run --no-sync pytest -m "not integration" --cov-fail-under=90
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: dist
@@ -39,30 +45,30 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-  publish:
-    name: PyPI (Trusted Publishing)
+  testpypi:
+    name: TestPyPI
     needs: build
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:
-      name: pypi
-      url: https://pypi.org/p/zopyx-einvoice
-    permissions:
-      id-token: write # OIDC für Trusted Publishing – kein API-Token nötig
+      name: testpypi
+      url: https://test.pypi.org/p/zopyx-einvoice
     steps:
       - uses: actions/download-artifact@v8.0.2
         with:
           name: dist
           path: dist/
-      - name: Auf PyPI veröffentlichen
+      - name: Auf TestPyPI veröffentlichen
         uses: pypa/gh-action-pypi-publish@v1.14.3
         with:
+          repository-url: https://test.pypi.org/legacy/
           packages-dir: dist/
+          password: ${{ secrets.TESTPYPI_TOKEN }}
 
   github-release:
-    name: GitHub-Release
-    needs: [build, publish]
+    name: GitHub-Release (Pre-Release)
+    needs: [build, testpypi]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -76,11 +82,17 @@ jobs:
         with:
           name: dist
           path: dist/
-      - name: Release mit Artefakten anlegen
+      - name: Pre-Release mit Artefakten anlegen
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "$GITHUB_REF_NAME" dist/* \
-            --verify-tag \
-            --title "$GITHUB_REF_NAME" \
-            --generate-notes
+          # Existiert das Release schon (Re-Run), nur Artefakte ergänzen.
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/* --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" dist/* \
+              --verify-tag \
+              --title "$GITHUB_REF_NAME" \
+              --prerelease \
+              --generate-notes
+          fi

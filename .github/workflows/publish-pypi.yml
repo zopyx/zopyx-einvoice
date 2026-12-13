@@ -1,0 +1,51 @@
+name: Publish PyPI
+
+# Läuft, wenn ein GitHub-Release veröffentlicht wird, das KEIN Pre-Release ist.
+# Damit ist der Weg: Tag → TestPyPI + Pre-Release → (manuell) Release als
+# "Latest" markieren → PyPI.
+#
+# Authentifizierung: Repository-Secret PYPI_TOKEN (API-Token mit Scope
+# "Uploaden auf pypi.org"). Alternativ Trusted Publishing: Secret entfernen,
+# password-Zeile löschen und auf pypi.org einen Pending Publisher für
+# Workflow publish-pypi.yml / Environment pypi eintragen.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  FORCE_COLOR: "1"
+
+jobs:
+  pypi:
+    name: PyPI
+    if: github.event_name == 'workflow_dispatch' || github.event.release.prerelease == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: pypi
+      url: https://pypi.org/p/zopyx-einvoice
+    permissions:
+      id-token: write # für Trusted Publishing (OIDC)
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.release.tag_name || github.ref }}
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: "3.13"
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+      - name: Paket bauen
+        run: uv build
+      - name: Metadaten prüfen
+        run: uvx twine check dist/*
+      - name: Auf PyPI veröffentlichen
+        uses: pypa/gh-action-pypi-publish@v1.14.3
+        with:
+          packages-dir: dist/
+          password: ${{ secrets.PYPI_TOKEN }}

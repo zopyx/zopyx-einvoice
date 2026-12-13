@@ -11,6 +11,8 @@ die Einbettung in PDF. `zopyx-einvoice` übernimmt Dateiauswahl,
 Parallelisierung, die Beschaffung der Binary und die Aufbereitung der
 Ergebnisse.
 
+![Ablauf der Prüfung](assets/ablauf.svg)
+
 ## Funktionsumfang
 
 - **PDF und XML**: hybride ZUGFeRD-/Factur-X-PDFs werden einschließlich der
