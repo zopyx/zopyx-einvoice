@@ -3,14 +3,15 @@
 [![CI](https://github.com/zopyx/zopyx-einvoice/actions/workflows/ci.yml/badge.svg)](https://github.com/zopyx/zopyx-einvoice/actions/workflows/ci.yml)
 [![Docs](https://img.shields.io/badge/docs-zopyx--einvoice.vercel.app-blue.svg)](https://zopyx-einvoice.vercel.app/)
 [![PyPI](https://img.shields.io/pypi/v/zopyx-einvoice.svg?label=pypi)](https://pypi.org/project/zopyx-einvoice/)
-[![TestPyPI](https://img.shields.io/badge/testpypi-vorabversion-orange.svg)](https://test.pypi.org/project/zopyx-einvoice/)
+[![TestPyPI](https://img.shields.io/badge/testpypi-v0.1.0-orange.svg)](https://test.pypi.org/project/zopyx-einvoice/)
 [![Python](https://img.shields.io/badge/python-3.13%20%7C%203.14%20%7C%203.15-blue.svg)](https://pypi.org/project/zopyx-einvoice/)
 [![coverage](https://img.shields.io/badge/coverage-%E2%89%A590%25-brightgreen.svg)](#tests-und-testabdeckung)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 **Dokumentation:** <https://zopyx-einvoice.vercel.app/>
 **Paket:** [PyPI](https://pypi.org/project/zopyx-einvoice/) (folgt) ·
-[TestPyPI](https://test.pypi.org/project/zopyx-einvoice/) (Vorabversionen)
+[TestPyPI 0.1.0](https://test.pypi.org/project/zopyx-einvoice/) ·
+[Release v0.1.0](https://github.com/zopyx/zopyx-einvoice/releases/tag/v0.1.0)
 
 <img src="docs/assets/ablauf.svg" alt="Ablauf: Rechnungen werden parallel von einvoice info und einvoice validate geprüft, klassifiziert und als Rich-Report, Text oder JSON ausgegeben" width="100%">
 

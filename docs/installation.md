@@ -19,6 +19,19 @@ pipx install zopyx-einvoice            # Alternative
 Neben `zopyx-einvoice` wird das Alias `zugferd-check` installiert; beide
 Kommandos rufen dieselbe Funktion auf und akzeptieren dieselben Optionen.
 
+## Vorabversion von TestPyPI
+
+Die aktuelle Vorabversion (`0.1.0`) liegt auf TestPyPI:
+
+```bash
+uvx --index-url https://test.pypi.org/simple/ \
+    --extra-index-url https://pypi.org/simple/ zopyx-einvoice --version
+```
+
+Die reguläre Veröffentlichung auf PyPI folgt; der Stand ist im
+[Changelog](changelog.md) und in den
+[Releases](https://github.com/zopyx/zopyx-einvoice/releases) dokumentiert.
+
 ## einvoice-Binary bereitstellen
 
 Es gibt drei Wege:
