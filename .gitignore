@@ -21,3 +21,7 @@ site/
 .coverage
 coverage.xml
 htmlcov/
+
+# Vercel-Doku-Build
+.venv-docs/
+.vercel/

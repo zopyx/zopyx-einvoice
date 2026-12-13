@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "echo 'keine Node-Abhaengigkeiten'",
+  "buildCommand": "python3 -m venv .venv-docs && .venv-docs/bin/pip install --quiet --upgrade pip && .venv-docs/bin/pip install --quiet mkdocs-material pymdown-extensions && .venv-docs/bin/mkdocs build --strict",
+  "outputDirectory": "site",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }]
+    }
+  ]
+}
