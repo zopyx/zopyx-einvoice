@@ -181,10 +181,28 @@ def _run_checks(
         return asyncio.run(check_files(binary, files, jobs=jobs, on_done=on_done))
 
 
+def _make_console(no_color: bool) -> Console:
+    """Console für die Ausgabe; ``--no-color`` schaltet ANSI vollständig ab.
+
+    ``no_color=True`` allein entfernt in rich nur Farben – bei gesetztem
+    ``FORCE_COLOR`` in der Umgebung bleiben Steuerzeichen übrig. Deshalb wird
+    zusätzlich ``color_system=None`` gesetzt.
+    """
+    if no_color:
+        return Console(
+            no_color=True,
+            color_system=None,
+            force_terminal=False,
+            highlight=False,
+            soft_wrap=False,
+        )
+    return Console(highlight=False, soft_wrap=False)
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
-    console = Console(no_color=args.no_color, highlight=False, soft_wrap=False)
+    console = _make_console(args.no_color)
 
     if not args.paths:
         parser.print_help()
